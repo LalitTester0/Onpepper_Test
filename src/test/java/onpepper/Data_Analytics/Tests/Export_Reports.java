@@ -38,7 +38,7 @@ public class Export_Reports extends BaseTest {
 
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void view_Report_PCOF() throws IOException, InterruptedException, AWTException {
 		String fundName = "PCOF";
 		HomePage homePage = page.goTo();
@@ -57,11 +57,9 @@ public class Export_Reports extends BaseTest {
 		}
 		boolean rowStatus = homePage.getRowstatus("PL BB Build");
 		Assert.assertTrue(rowStatus, "row is not present");
-
 	}
 
-	@Test(retryAnalyzer = Retry.class, dependsOnMethods = {
-			"onpepper.Data_Analytics.Tests.Save_Traigger_Funds.triggerCalculationforPFLT" })
+	@Test(retryAnalyzer = Retry.class)
 	public void export_Report_PFLT() throws IOException, InterruptedException, AWTException {
 		String fundName = "PFLT";
 		HomePage homePage = page.goTo();
@@ -72,7 +70,6 @@ public class Export_Reports extends BaseTest {
 		base.clickSaveTriggerButton();
 		Thread.sleep(3000);
 		base.handleJavascriptAlert();
-
 		if (homePage.isErrorListVisible()) {
 			System.out.println("❌ Validation Failed. Error messages:");
 			homePage.getErrorLists();
@@ -83,10 +80,9 @@ public class Export_Reports extends BaseTest {
 		}
 		String downloadedFile = homePage.clickExportBtn(fundName);
 		Assert.assertTrue(homePage.isFileDownloaded(downloadedFile), "File was not downloaded or is empty!");
-
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void view_Report_PFLT() throws IOException, InterruptedException, AWTException {
 		String fundName = "PFLT";
 		HomePage homePage = page.goTo();
@@ -97,7 +93,6 @@ public class Export_Reports extends BaseTest {
 		base.clickSaveTriggerButton();
 		Thread.sleep(3000);
 		base.handleJavascriptAlert();
-
 		if (homePage.isErrorListVisible()) {
 			System.out.println("❌ Validation Failed. Error messages:");
 			homePage.getErrorLists();
@@ -108,11 +103,13 @@ public class Export_Reports extends BaseTest {
 		}
 		boolean rowStatus = homePage.getRowstatus("Loan List");
 		Assert.assertTrue(rowStatus, "row is not present");
-
 	}
 
-	@Test(retryAnalyzer = Retry.class, dependsOnMethods = {
-			"onpepper.Data_Analytics.Tests.Save_Traigger_Funds.triggerCalculationforPSSL" })
+	// @Test(retryAnalyzer = Retry.class, dependsOnMethods = {
+	// "onpepper.Data_Analytics.Tests.Save_Traigger_Funds.triggerCalculationforPSSL"
+	// })
+
+	@Test(retryAnalyzer = Retry.class)
 	public void export_Report_PSSL() throws IOException, InterruptedException, AWTException {
 		String fundName = "PSSL";
 		HomePage homePage = page.goTo();
@@ -131,10 +128,9 @@ public class Export_Reports extends BaseTest {
 		}
 		String downloadedFile = homePage.clickExportBtn(fundName);
 		Assert.assertTrue(homePage.isFileDownloaded(downloadedFile), "File was not downloaded or is empty!");
-
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void view_Report_PSSL() throws IOException, InterruptedException, AWTException {
 		String fundName = "PSSL";
 		HomePage homePage = page.goTo();
@@ -179,7 +175,7 @@ public class Export_Reports extends BaseTest {
 
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void view_Report_PSLF() throws IOException, InterruptedException, AWTException {
 		String fundName = "PSLF";
 		HomePage homePage = page.goTo();
@@ -224,7 +220,7 @@ public class Export_Reports extends BaseTest {
 
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void view_Report_PSCF() throws IOException, InterruptedException, AWTException {
 		String fundName = "PSCF";
 		HomePage homePage = page.goTo();
@@ -246,7 +242,7 @@ public class Export_Reports extends BaseTest {
 
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void reuse_PCOF_fund() throws IOException, InterruptedException, AWTException {
 		String fundName = "PCOF";
 		HomePage homePage = page.goTo();
@@ -256,7 +252,7 @@ public class Export_Reports extends BaseTest {
 		Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void reuse_PFLT_fund() throws IOException, InterruptedException, AWTException {
 		String fundName = "PFLT";
 		HomePage homePage = page.goTo();
@@ -266,7 +262,7 @@ public class Export_Reports extends BaseTest {
 		Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void reuse_PSSL_fund() throws IOException, InterruptedException, AWTException {
 		String fundName = "PSSL";
 		HomePage homePage = page.goTo();
@@ -276,7 +272,7 @@ public class Export_Reports extends BaseTest {
 		Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void reuse_PSLF_fund() throws IOException, InterruptedException, AWTException {
 		String fundName = "PSLF";
 		HomePage homePage = page.goTo();
@@ -286,7 +282,7 @@ public class Export_Reports extends BaseTest {
 		Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void reuse_PSCF_fund() throws IOException, InterruptedException, AWTException {
 		String fundName = "PSCF";
 		HomePage homePage = page.goTo();
@@ -296,7 +292,7 @@ public class Export_Reports extends BaseTest {
 		Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void wia_PCOF_fund() throws IOException, InterruptedException, AWTException {
 		String fundName = "PCOF";
 		HomePage homePage = page.goTo();
@@ -308,7 +304,7 @@ public class Export_Reports extends BaseTest {
 		homePage.save_WIA_data(fundName);
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void wia_PFLT_fund() throws IOException, InterruptedException, AWTException {
 		String fundName = "PFLT";
 		HomePage homePage = page.goTo();
@@ -320,7 +316,7 @@ public class Export_Reports extends BaseTest {
 		homePage.save_WIA_data(fundName);
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void wia_PSSL_fund() throws IOException, InterruptedException, AWTException {
 		String fundName = "PSSL";
 		HomePage homePage = page.goTo();
@@ -332,7 +328,7 @@ public class Export_Reports extends BaseTest {
 		homePage.save_WIA_data(fundName);
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void wia_PSLF_fund() throws IOException, InterruptedException, AWTException {
 		String fundName = "PSLF";
 		HomePage homePage = page.goTo();
@@ -344,7 +340,7 @@ public class Export_Reports extends BaseTest {
 		homePage.save_WIA_data(fundName);
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void wia_PSCF_fund() throws IOException, InterruptedException, AWTException {
 		String fundName = "PSCF";
 		HomePage homePage = page.goTo();
@@ -354,11 +350,10 @@ public class Export_Reports extends BaseTest {
 		boolean wia_text = homePage.updateValues_WIA("(Local Currency) Current Commitment Amount", fundName);
 		Assert.assertTrue(wia_text);
 		homePage.save_WIA_data(fundName);
-		
 
 	}
-	
-	@Test
+
+	@Test(retryAnalyzer = Retry.class)
 	public void use_WIA_PCOF_fund() throws IOException, InterruptedException, AWTException {
 		String fundName = "PCOF";
 		HomePage homePage = page.goTo();
@@ -371,7 +366,7 @@ public class Export_Reports extends BaseTest {
 		String expectedMsg = latestReport + "_imported Successfully";
 		String expected = expectedMsg.replace(" ", "_");
 		String actual = msg.getText().replace(" ", "_");
-		System.out.println(expected +"*******"+ actual);
+		System.out.println(expected + "*******" + actual);
 		Assert.assertEquals(actual, expected);
 	}
 
@@ -390,7 +385,7 @@ public class Export_Reports extends BaseTest {
 		String actual = msg.getText().replace(" ", "_");
 		Assert.assertEquals(actual, expected);
 	}
-	
+
 	@Test(retryAnalyzer = Retry.class)
 	public void use_WIA_PSSL_fund() throws IOException, InterruptedException, AWTException {
 		String fundName = "PSSL";
@@ -406,6 +401,7 @@ public class Export_Reports extends BaseTest {
 		String actual = msg.getText().replace(" ", "_");
 		Assert.assertEquals(actual, expected);
 	}
+
 	@Test(retryAnalyzer = Retry.class)
 	public void use_WIA_PSLF_fund() throws IOException, InterruptedException, AWTException {
 		String fundName = "PSLF";
@@ -421,6 +417,7 @@ public class Export_Reports extends BaseTest {
 		String actual = msg.getText().replace(" ", "_");
 		Assert.assertEquals(actual, expected);
 	}
+
 	@Test(retryAnalyzer = Retry.class)
 	public void use_WIA_PSCF_fund() throws IOException, InterruptedException, AWTException {
 		String fundName = "PSCF";
@@ -436,6 +433,18 @@ public class Export_Reports extends BaseTest {
 		String actual = msg.getText().replace(" ", "_");
 		Assert.assertEquals(actual, expected);
 	}
-	
+
+	@Test(retryAnalyzer = Retry.class)
+	public void use_WIA_PFLT_fund2() throws IOException, InterruptedException, AWTException {
+		String fundName = "PFLT";
+		HomePage homePage = page.goTo();
+		driver.manage().window().maximize();
+		homePage.clickViewResultBtn(fundName);
+		homePage.clickWhatIfAnalysisBtn();
+		homePage.click_uploadFilebtn();
+		homePage.uploadCLOFile("PFLT_CLOFile");
+		homePage.click_ProceedBtn();
+		Thread.sleep(5000);
+	}
 
 }

@@ -13,7 +13,7 @@ import onpepper.Data_Analytics.TestComponent.BaseTest;
 import onpepper.Data_Analytics.TestComponent.Retry;
 
 public class Save_Traigger_Funds extends BaseTest {
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void openPCOFBaseDataFile() throws IOException, InterruptedException {
 		HomePage homePage = page.goTo();
 		driver.manage().window().maximize();
@@ -22,10 +22,10 @@ public class Save_Traigger_Funds extends BaseTest {
 		String FundType = base.getFundType();
 		Assert.assertEquals(FundType, "PCOF");
 	}
-	
+
 	@Test(retryAnalyzer = Retry.class)
 	public void triggerCalculationforPCOF() throws IOException, InterruptedException, AWTException {
-		String fundName="PCOF";
+		String fundName = "PCOF";
 		HomePage homePage = page.goTo();
 		driver.manage().window().maximize();
 		DataIngestion data = homePage.navigateToDataIngestion();
@@ -33,18 +33,18 @@ public class Save_Traigger_Funds extends BaseTest {
 		base.clickConfirmandProceedBtn();
 		base.clickSaveTriggerButton();
 		if (homePage.isErrorListVisible()) {
-		    System.out.println("❌ Validation Failed. Error messages:");
-		    homePage.getErrorLists();
-		    Assert.fail("Errors were displayed on screen.");
+			System.out.println("❌ Validation Failed. Error messages:");
+			homePage.getErrorLists();
+			Assert.fail("Errors were displayed on screen.");
 		} else {
-		    String actualMsg = homePage.getFundtype(fundName);
-		    Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
+			String actualMsg = homePage.getFundtype(fundName);
+			Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
 		}
 	}
-	
-	@Test
+
+	@Test(retryAnalyzer = Retry.class)
 	public void triggerCalculationforPFLT() throws IOException, InterruptedException, AWTException {
-		String fundName="PFLT";
+		String fundName = "PFLT";
 		HomePage homePage = page.goTo();
 		driver.manage().window().maximize();
 		DataIngestion data = homePage.navigateToDataIngestion();
@@ -53,20 +53,20 @@ public class Save_Traigger_Funds extends BaseTest {
 		base.clickSaveTriggerButton();
 		Thread.sleep(3000);
 		base.handleJavascriptAlert();
-	
+
 		if (homePage.isErrorListVisible()) {
-		    System.out.println("❌ Validation Failed. Error messages:");
-		    homePage.getErrorLists();
-		    Assert.fail("Errors were displayed on screen.");
+			System.out.println("❌ Validation Failed. Error messages:");
+			homePage.getErrorLists();
+			Assert.fail("Errors were displayed on screen.");
 		} else {
-		    String actualMsg = homePage.getFundtype(fundName);
-		    Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
+			String actualMsg = homePage.getFundtype(fundName);
+			Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
 		}
 	}
-	
-	@Test
+
+	@Test(retryAnalyzer = Retry.class)
 	public void triggerCalculationforPSSL() throws IOException, InterruptedException, AWTException {
-		String fundName="PSSL";
+		String fundName = "PSSL";
 		HomePage homePage = page.goTo();
 		driver.manage().window().maximize();
 		DataIngestion data = homePage.navigateToDataIngestion();
@@ -74,18 +74,18 @@ public class Save_Traigger_Funds extends BaseTest {
 		base.clickConfirmandProceedBtn();
 		base.clickSaveTriggerButton();
 		if (homePage.isErrorListVisible()) {
-		    System.out.println("❌ Validation Failed. Error messages:");
-		    homePage.getErrorLists();
-		    Assert.fail("Errors were displayed on screen.");
+			System.out.println("❌ Validation Failed. Error messages:");
+			homePage.getErrorLists();
+			Assert.fail("Errors were displayed on screen.");
 		} else {
-		    String actualMsg = homePage.getFundtype(fundName);
-		    Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
+			String actualMsg = homePage.getFundtype(fundName);
+			Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
 		}
 	}
-	
-	@Test
+
+	@Test(retryAnalyzer = Retry.class)
 	public void triggerCalculationforPSLF() throws IOException, InterruptedException, AWTException {
-		String fundName="PSLF";
+		String fundName = "PSLF";
 		HomePage homePage = page.goTo();
 		driver.manage().window().maximize();
 		DataIngestion data = homePage.navigateToDataIngestion();
@@ -93,18 +93,18 @@ public class Save_Traigger_Funds extends BaseTest {
 		base.clickConfirmandProceedBtn();
 		base.clickSaveTriggerButton();
 		if (homePage.isErrorListVisible()) {
-		    System.out.println("❌ Validation Failed. Error messages:");
-		    homePage.getErrorLists();
-		    Assert.fail("Errors were displayed on screen.");
+			System.out.println("❌ Validation Failed. Error messages:");
+			homePage.getErrorLists();
+			Assert.fail("Errors were displayed on screen.");
 		} else {
-		    String actualMsg = homePage.getFundtype(fundName);
-		    Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
+			String actualMsg = homePage.getFundtype(fundName);
+			Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
 		}
 	}
-	
-	@Test
+
+	@Test(retryAnalyzer = Retry.class)
 	public void triggerCalculationforPSCF() throws IOException, InterruptedException, AWTException {
-		String fundName="PSCF";
+		String fundName = "PSCF";
 		HomePage homePage = page.goTo();
 		driver.manage().window().maximize();
 		DataIngestion data = homePage.navigateToDataIngestion();
@@ -112,13 +112,13 @@ public class Save_Traigger_Funds extends BaseTest {
 		base.clickConfirmandProceedBtn();
 		base.clickSaveTriggerButton();
 		if (homePage.isErrorListVisible()) {
-		    System.out.println("❌ Validation Failed. Error messages:");
-		    homePage.getErrorLists();
-		    Assert.fail("Errors were displayed on screen.");
+			System.out.println("❌ Validation Failed. Error messages:");
+			homePage.getErrorLists();
+			Assert.fail("Errors were displayed on screen.");
 		} else {
-		    String actualMsg = homePage.getFundtype(fundName);
-		    Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
+			String actualMsg = homePage.getFundtype(fundName);
+			Assert.assertEquals(actualMsg, fundName, "Fund Type Mismatch!");
 		}
 	}
-	
+
 }

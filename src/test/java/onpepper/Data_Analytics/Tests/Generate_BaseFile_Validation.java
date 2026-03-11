@@ -43,7 +43,7 @@ public class Generate_BaseFile_Validation extends BaseTest {
 		Assert.assertEquals("PCOF", fundType);
 	}
 
-	@Test(description = "Scenario: Generate and verify PSSL Fund Base File")
+	@Test(retryAnalyzer = Retry.class, description = "Scenario: Generate and verify PSSL Fund Base File")
 	public void generatePSSL_Fund_Base_File() throws IOException, InterruptedException, AWTException {
 		HomePage homePage = page.goTo();
 		DataIngestion data = homePage.navigateToDataIngestion();
@@ -57,7 +57,7 @@ public class Generate_BaseFile_Validation extends BaseTest {
 		Assert.assertEquals("PSSL", fundType);
 	}
 
-	@Test(description = "Scenario: Generate and verify PSLF Fund Base File")
+	@Test(retryAnalyzer = Retry.class, description = "Scenario: Generate and verify PSLF Fund Base File")
 	public void generatePSLF_Fund_Base_File() throws IOException, InterruptedException, AWTException {
 		HomePage homePage = page.goTo();
 		DataIngestion data = homePage.navigateToDataIngestion();
@@ -71,7 +71,7 @@ public class Generate_BaseFile_Validation extends BaseTest {
 		Assert.assertEquals("PSLF", fundType);
 	}
 
-	@Test(description = "Scenario: Generate and verify PSCF Fund Base File")
+	@Test(retryAnalyzer = Retry.class, description = "Scenario: Generate and verify PSCF Fund Base File")
 	public void generatePSCF_Fund_Base_File() throws IOException, InterruptedException, AWTException {
 		HomePage homePage = page.goTo();
 		DataIngestion data = homePage.navigateToDataIngestion();

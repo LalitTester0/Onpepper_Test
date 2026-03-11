@@ -9,6 +9,10 @@
 	 
     <classes>
       <class name="onpepper.Data_Analytics.Tests.SourceFile_Upload_Validation"/>
+      <class name="onpepper.Data_Analytics.Tests.Generate_BaseFile_Validation"/>
+      <class name="onpepper.Data_Analytics.Tests.Save_Traigger_Funds"/>
+      <class name="onpepper.Data_Analytics.Tests.Export_Reports"/>
+      <class name="onpepper.Data_Analytics.Tests.SourceFile_Upload_Validation"/>
     </classes>
   </test> <!-- Test -->
 </suite> <!-- Suite -->

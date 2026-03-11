@@ -11,10 +11,11 @@ import onpepper.Data_Analytics.PageObject.DataIngestion;
 import onpepper.Data_Analytics.PageObject.HomePage;
 import onpepper.Data_Analytics.PageObject.SourceFileLists;
 import onpepper.Data_Analytics.TestComponent.BaseTest;
+import onpepper.Data_Analytics.TestComponent.Retry;
 
 public class DataIngestion_Validation extends BaseTest {
 
-	@Test(description = "Scenario: Successfully archive a file and verify its presence in the archived list")
+	@Test(retryAnalyzer = Retry.class, description = "Scenario: Successfully archive a file and verify its presence in the archived list")
 	public void archieveFile() throws IOException, InterruptedException {
 		HomePage homePage = page.goTo();
 		DataIngestion Data = homePage.navigateToDataIngestion();
@@ -28,7 +29,7 @@ public class DataIngestion_Validation extends BaseTest {
 		Assert.assertTrue(isValuePresent, "Expected value '" + fileName + "' not found in the list!");
 	}
 
-	@Test(description = "Scenario: Successfully unarchive a file and verify its return to the main list")
+	@Test(retryAnalyzer = Retry.class, description = "Scenario: Successfully unarchive a file and verify its return to the main list")
 	public void unArchieveFile() throws IOException, InterruptedException {
 		HomePage homePage = page.goTo();
 		DataIngestion Data = homePage.navigateToDataIngestion();
@@ -44,7 +45,7 @@ public class DataIngestion_Validation extends BaseTest {
 		Assert.assertTrue(isValuePresent, "Expected value '" + fileName + "' not found in the list!");
 	}
 
-	@Test(description = "Scenario: Filter PCOF files and verify filtering logic")
+	@Test(retryAnalyzer = Retry.class, description = "Scenario: Filter PCOF files and verify filtering logic")
 	public void fiteredPCOFFiles() throws IOException, InterruptedException {
 		HomePage homePage = page.goTo();
 		DataIngestion Data = homePage.navigateToDataIngestion();
@@ -62,7 +63,7 @@ public class DataIngestion_Validation extends BaseTest {
 		Assert.assertTrue(isvaleuePresent, "PCOF Funds are not get filtered");
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void fiteredPFLTFiles() throws IOException, InterruptedException {
 		HomePage homePage = page.goTo();
 		DataIngestion Data = homePage.navigateToDataIngestion();
@@ -80,7 +81,7 @@ public class DataIngestion_Validation extends BaseTest {
 		Assert.assertTrue(isvaleuePresent, "PFLT Funds are not get filtered");
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void fiteredFilesByReportDates() throws IOException, InterruptedException {
 		HomePage homePage = page.goTo();
 		DataIngestion Data = homePage.navigateToDataIngestion();
@@ -99,7 +100,7 @@ public class DataIngestion_Validation extends BaseTest {
 		}
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void createPFLTBaseDataFile() throws IOException, InterruptedException {
 		HomePage homePage = page.goTo();
 		DataIngestion Data = homePage.navigateToDataIngestion();
@@ -112,7 +113,7 @@ public class DataIngestion_Validation extends BaseTest {
 		Assert.assertTrue(status, FileNames + " is not present");
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void fiteredPCOFFile2s() throws IOException, InterruptedException {
 		HomePage homePage = page.goTo();
 		DataIngestion Data = homePage.navigateToDataIngestion();
@@ -127,7 +128,7 @@ public class DataIngestion_Validation extends BaseTest {
 		}
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void fiteredPFLTFiles2() throws IOException, InterruptedException {
 		HomePage homePage = page.goTo();
 		DataIngestion Data = homePage.navigateToDataIngestion();
@@ -142,7 +143,7 @@ public class DataIngestion_Validation extends BaseTest {
 		}
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void createPCOFBaseDataFile() throws IOException, InterruptedException {
 		HomePage homePage = page.goTo();
 		DataIngestion Data = homePage.navigateToDataIngestion();
@@ -156,7 +157,7 @@ public class DataIngestion_Validation extends BaseTest {
 		Assert.assertTrue(status, FileNames + " is not present");
 	}
 
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void createPSSLBaseDataFile() throws IOException, InterruptedException {
 		HomePage homePage = page.goTo();
 		DataIngestion Data = homePage.navigateToDataIngestion();

@@ -282,9 +282,14 @@ public class ExtractNewBaseData extends AbstractComponent {
 
 	public void click_NextBtn() {
 		waitforclickable(nextBtn);
-		Actions act = new Actions(driver);
-		act.moveToElement(nextBtn).perform();
-		nextBtn.click();
+		try {
+			Actions act = new Actions(driver);
+			act.moveToElement(nextBtn).perform();
+			nextBtn.click();
+		} catch (Exception e) {
+			org.openqa.selenium.JavascriptExecutor js = (org.openqa.selenium.JavascriptExecutor) driver;
+			js.executeScript("arguments[0].click();", nextBtn);
+		}
 	}
 
 	public void enter_Fund_and_Date_Date(String fundtype) {

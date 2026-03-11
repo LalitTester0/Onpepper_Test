@@ -8,11 +8,57 @@
     <classes>
       <class name="onpepper.Data_Analytics.Tests.SourceFile_Upload_Validation">
         <methods>
+          <include name="uploadMasterFileforPFLT"/>
           <include name="closeapplication"/>
-          <include name="checkMandatoryFields"/>
+          <include name="DupliateFile"/>
+          <include name="checkMandatoryFields4"/>
           <include name="launchApplication"/>
         </methods>
       </class> <!-- onpepper.Data_Analytics.Tests.SourceFile_Upload_Validation -->
+      <class name="onpepper.Data_Analytics.Tests.Generate_BaseFile_Validation">
+        <methods>
+          <include name="closeapplication"/>
+          <include name="generatePSSL_Fund_Base_File"/>
+          <include name="generatePSCF_Fund_Base_File"/>
+          <include name="launchApplication"/>
+        </methods>
+      </class> <!-- onpepper.Data_Analytics.Tests.Generate_BaseFile_Validation -->
+      <class name="onpepper.Data_Analytics.Tests.Export_Reports">
+        <methods>
+          <include name="use_WIA_PSSL_fund"/>
+          <include name="wia_PFLT_fund"/>
+          <include name="reuse_PFLT_fund"/>
+          <include name="wia_PSSL_fund"/>
+          <include name="export_Report_PSSL"/>
+          <include name="export_Report_PFLT"/>
+          <include name="reuse_PSLF_fund"/>
+          <include name="wia_PCOF_fund"/>
+          <include name="view_Report_PSCF"/>
+          <include name="export_Report_PSLF"/>
+          <include name="launchApplication"/>
+          <include name="view_Report_PSSL"/>
+          <include name="use_WIA_PFLT_fund2"/>
+          <include name="wia_PSLF_fund"/>
+          <include name="wia_PSCF_fund"/>
+          <include name="reuse_PSSL_fund"/>
+          <include name="closeapplication"/>
+          <include name="view_Report_PSLF"/>
+          <include name="view_Report_PFLT"/>
+          <include name="reuse_PSCF_fund"/>
+          <include name="use_WIA_PCOF_fund"/>
+        </methods>
+      </class> <!-- onpepper.Data_Analytics.Tests.Export_Reports -->
+      <class name="onpepper.Data_Analytics.Tests.Save_Traigger_Funds">
+        <methods>
+          <include name="triggerCalculationforPCOF"/>
+          <include name="closeapplication"/>
+          <include name="triggerCalculationforPSSL"/>
+          <include name="triggerCalculationforPSLF"/>
+          <include name="triggerCalculationforPFLT"/>
+          <include name="launchApplication"/>
+          <include name="triggerCalculationforPSCF"/>
+        </methods>
+      </class> <!-- onpepper.Data_Analytics.Tests.Save_Traigger_Funds -->
     </classes>
   </test> <!-- Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->

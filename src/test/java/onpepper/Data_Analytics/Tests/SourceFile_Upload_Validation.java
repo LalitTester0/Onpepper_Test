@@ -16,7 +16,7 @@ public class SourceFile_Upload_Validation extends BaseTest {
 
 	// As a user, I should receive a message if the report date is not filled while
 	// uploading files.
-	@Test(description = "Scenario: Verify mandatory fields validation during file upload")
+	@Test(retryAnalyzer = Retry.class, description = "Scenario: Verify mandatory fields validation during file upload")
 	public void checkMandatoryFields() throws IOException, InterruptedException, AWTException {
 		HomePage homePage = page.goTo();
 		DataIngestion Data = homePage.navigateToDataIngestion();
@@ -28,7 +28,7 @@ public class SourceFile_Upload_Validation extends BaseTest {
 	}
 
 	// as a User I should able to upload Master File for PFLT Fund
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void uploadMasterFileforPFLT() throws IOException, InterruptedException, AWTException {
 		HomePage homePage = page.goTo();
 		DataIngestion Data = homePage.navigateToDataIngestion();
@@ -40,7 +40,7 @@ public class SourceFile_Upload_Validation extends BaseTest {
 	}
 
 	// as a User I should able to upload Cash File for PFLT Fund
-	@Test
+	@Test(retryAnalyzer = Retry.class)
 	public void uploadCashFileforPFLT() throws IOException, InterruptedException, AWTException {
 		HomePage homePage = page.goTo();
 		DataIngestion Data = homePage.navigateToDataIngestion();

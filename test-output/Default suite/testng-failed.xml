@@ -5,8 +5,8 @@
     <classes>
       <class name="onpepper.Data_Analytics.Tests.Export_Reports">
         <methods>
-          <include name="use_WIA_PSSL_fund"/>
           <include name="closeapplication"/>
+          <include name="wia_PSSL_fund"/>
           <include name="launchApplication"/>
         </methods>
       </class> <!-- onpepper.Data_Analytics.Tests.Export_Reports -->

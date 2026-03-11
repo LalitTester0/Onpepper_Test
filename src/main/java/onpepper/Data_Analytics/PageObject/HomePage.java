@@ -1,8 +1,15 @@
 package onpepper.Data_Analytics.PageObject;
 
+import java.awt.AWTException;
+import java.awt.Robot;
+import java.awt.Toolkit;
+import java.awt.datatransfer.StringSelection;
+import java.awt.event.KeyEvent;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -74,7 +81,59 @@ public class HomePage extends AbstractComponent {
 	List<WebElement> wia_reportNames;
 	@FindBy(xpath = "//span[contains(.,'Liquidity Management')]/parent::div")
 	WebElement liquidityManagementBtn;
+	@FindBy(xpath = "//span[contains(text(),'Upload file to update values')]/preceding-sibling::span")
+	WebElement uploadFileWIARadioBtn;
+	@FindBy(xpath = "//span[contains(text(),'Upload File')]/parent::button")
+	WebElement uploadFile_Btn;
+	@FindBy(xpath = "//div[contains(@class,'_dropzone_')]")
+	WebElement DragandDropField;
+	@FindBy(xpath = "//div[contains(@class,'_popupFooter')]//button[1]")
+	WebElement upload_Btn;
+	@FindBy(xpath = "//span[contains(text(),'Proceed')]/parent::button")
+	WebElement Proceed_Btn;
+	
+	
+	public void click_UploadBtn() {
+		upload_Btn.click();
+	}
+	public void click_ProceedBtn() {
+		click_UploadBtn();
+		waitforElementAppear(Proceed_Btn);
+		Proceed_Btn.click();
+	}
 
+	public void uploadCLOFile(String fileName) throws InterruptedException, IOException, AWTException {
+		Properties prop = new Properties();
+		FileInputStream fsi = new FileInputStream((System.getProperty("user.dir")
+				+ "//src//main//java//onpepper//Data_Analytics//resources//globaldata.properties"));
+		prop.load(fsi);
+		String originalFilePath = prop.getProperty(fileName);
+		Actions act = new Actions(driver);
+		act.click(DragandDropField).perform();
+		Robot rb = new Robot();
+		rb.delay(2000);
+		StringSelection ss = new StringSelection(originalFilePath);
+		Toolkit.getDefaultToolkit().getSystemClipboard().setContents(ss, null);
+		rb.keyPress(KeyEvent.VK_CONTROL);
+		rb.keyPress(KeyEvent.VK_V);
+		rb.keyRelease(KeyEvent.VK_CONTROL);
+		rb.keyRelease(KeyEvent.VK_V);
+		rb.keyPress(KeyEvent.VK_ENTER);
+		rb.keyRelease(KeyEvent.VK_ENTER);
+	}
+
+	public void select_UploadFileOption(String optionName) {
+		WebElement optionRadio = driver.findElement(By.xpath("//span[contains(text(),'"+optionName+" )')]/preceding-sibling::span"));
+		optionRadio.click();
+	}
+	public void click_uploadFilebtn() {
+		clickuploadFileWIARadioBtn();
+		uploadFile_Btn.click();
+	}
+	public void clickuploadFileWIARadioBtn() {
+		uploadFileWIARadioBtn.click();
+	}
+	
 	public liquidityManagement navigateToLiquidityManagement() {
 		liquidityManagementBtn.click();
 		driver.manage().window().maximize();
