@@ -1,2 +1,5 @@
 /target/
 *.png
+generate_excel.py
+generate_manual_test_cases.py
+generate_negative_test_cases.py

@@ -343,10 +343,10 @@ public class SourceFileLists extends AbstractComponent {
 		FileInputStream fsi = new FileInputStream((System.getProperty("user.dir")
 				+ "//src//main//java//onpepper//Data_Analytics//resources//globaldata.properties"));
 		prop.load(fsi);
-		String originalFilePath = prop.getProperty("MasterFile");
+		String originalFilePath = System.getProperty("user.dir") + "\\" + prop.getProperty("MasterFile");
 		String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
 		String newFileName = "Master Comps v1175_" + timestamp + ".xlsx";
-		String RenameFolderPath = prop.getProperty("RenamedFolderPath");
+		String RenameFolderPath = System.getProperty("user.dir") + "\\" + prop.getProperty("RenamedFolderPath");
 		String newFilePath = RenameFolderPath + newFileName;
 		File originalFile = new File(originalFilePath);
 		File renamedFile = new File(newFilePath);
@@ -391,12 +391,11 @@ public class SourceFileLists extends AbstractComponent {
 		FileInputStream fsi = new FileInputStream((System.getProperty("user.dir")
 				+ "//src//main//java//onpepper//Data_Analytics//resources//globaldata.properties"));
 		prop.load(fsi);
-		String originalFilePath = prop.getProperty("CashFile");
+		String originalFilePath = System.getProperty("user.dir") + "\\" + prop.getProperty("CashFile");
 		String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
 		String newFileName = "Copy of PENPL_CashFile_20250630_" + timestamp + ".xlsm";
-		String RenameFolderPath = prop.getProperty("RenamedFolderPath");
+		String RenameFolderPath = System.getProperty("user.dir") + "\\" + prop.getProperty("RenamedFolderPath");
 		String newFilePath = RenameFolderPath + newFileName;
-		System.out.println(newFilePath);
 		File originalFile = new File(originalFilePath);
 		File renamedFile = new File(newFilePath);
 		Files.copy(originalFile.toPath(), renamedFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
@@ -438,11 +437,11 @@ public class SourceFileLists extends AbstractComponent {
 		FileInputStream fsi = new FileInputStream((System.getProperty("user.dir")
 				+ "//src//main//java//onpepper//Data_Analytics//resources//globaldata.properties"));
 		prop.load(fsi);
-		String originalFilePath = prop.getProperty("MarketFile");
+		String originalFilePath = System.getProperty("user.dir") + "\\" + prop.getProperty("MarketFile");
 		String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
 		String newFileName = "Market and Book Value Position_" + timestamp + ".csv";
-		String newFilePath = "C:\\Users\\Admin\\Documents\\Flairminds\\fileupload-Onpeper\\Upoladed Files\\Data Ingestion\\"
-				+ newFileName;
+		String RenameFolderPath = System.getProperty("user.dir") + "\\" + prop.getProperty("RenamedFolderPath");
+        String newFilePath = RenameFolderPath+ newFileName;
 		File originalFile = new File(originalFilePath);
 		File renamedFile = new File(newFilePath);
 		Files.copy(originalFile.toPath(), renamedFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
@@ -486,11 +485,11 @@ public class SourceFileLists extends AbstractComponent {
 		FileInputStream fsi = new FileInputStream((System.getProperty("user.dir")
 				+ "//src//main//java//onpepper//Data_Analytics//resources//globaldata.properties"));
 		prop.load(fsi);
-		String originalFilePath = prop.getProperty("RatingFile");
+		String originalFilePath = System.getProperty("user.dir") + "\\" + prop.getProperty("RatingFile");
 		String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
 		String newFileName = "Portfolio Ratings_v102_" + timestamp + ".xlsx";
-		String newFilePath = "C:\\Users\\Admin\\Documents\\Flairminds\\fileupload-Onpeper\\Upoladed Files\\Data Ingestion\\"
-				+ newFileName;
+		String RenameFolderPath = System.getProperty("user.dir") + "\\" + prop.getProperty("RenamedFolderPath");
+		String newFilePath = RenameFolderPath + newFileName;
 		File originalFile = new File(originalFilePath);
 		File renamedFile = new File(newFilePath);
 		Files.copy(originalFile.toPath(), renamedFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
@@ -514,11 +513,11 @@ public class SourceFileLists extends AbstractComponent {
 		FileInputStream fsi = new FileInputStream((System.getProperty("user.dir")
 				+ "//src//main//java//onpepper//Data_Analytics//resources//globaldata.properties"));
 		prop.load(fsi);
-		String originalFilePath = prop.getProperty("PSLFCashFile");
+		String originalFilePath = System.getProperty("user.dir") + "\\" + prop.getProperty("PSLFCashFile");
 		String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
 		String newFileName = "PSLF_CashFile_20250228" + timestamp + ".xlsx";
-		String newFilePath = "C:\\Users\\Admin\\Documents\\Flairminds\\fileupload-Onpeper\\Upoladed Files\\Data Ingestion\\"
-				+ newFileName;
+		 String RenameFolderPath = System.getProperty("user.dir") + "\\" + prop.getProperty("RenamedFolderPath");
+        String newFilePath = RenameFolderPath + newFileName;
 		File originalFile = new File(originalFilePath);
 		File renamedFile = new File(newFilePath);
 		Files.copy(originalFile.toPath(), renamedFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
@@ -542,11 +541,11 @@ public class SourceFileLists extends AbstractComponent {
 		FileInputStream fsi = new FileInputStream((System.getProperty("user.dir")
 				+ "//src//main//java//onpepper//Data_Analytics//resources//globaldata.properties"));
 		prop.load(fsi);
-		String originalFilePath = prop.getProperty("PSCFCashFile");
+		String originalFilePath = System.getProperty("user.dir") + "\\" + prop.getProperty("PSCFCashFile");
 		String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
 		String newFileName = "PSCF_CashFile_20250228" + timestamp + ".xlsx";
-		String newFilePath = "C:\\Users\\Admin\\Documents\\Flairminds\\fileupload-Onpeper\\Upoladed Files\\Data Ingestion\\"
-				+ newFileName;
+		String RenameFolderPath = System.getProperty("user.dir") + "\\" + prop.getProperty("RenamedFolderPath");
+        String newFilePath = RenameFolderPath + newFileName;
 		File originalFile = new File(originalFilePath);
 		File renamedFile = new File(newFilePath);
 		Files.copy(originalFile.toPath(), renamedFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
@@ -570,11 +569,11 @@ public class SourceFileLists extends AbstractComponent {
 		FileInputStream fsi = new FileInputStream((System.getProperty("user.dir")
 				+ "//src//main//java//onpepper//Data_Analytics//resources//globaldata.properties"));
 		prop.load(fsi);
-		String originalFilePath = prop.getProperty("PSSLCashFile");
+		String originalFilePath =System.getProperty("user.dir") + "\\" +  prop.getProperty("PSSLCashFile");
 		String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
 		String newFileName = "PSSLF221_CashFile_20250228" + timestamp + ".xlsm";
-		String newFilePath = "C:\\Users\\Admin\\Documents\\Flairminds\\fileupload-Onpeper\\Upoladed Files\\Data Ingestion\\"
-				+ newFileName;
+		String RenameFolderPath = System.getProperty("user.dir") + "\\" + prop.getProperty("RenamedFolderPath");
+		String newFilePath = RenameFolderPath + newFileName;
 		File originalFile = new File(originalFilePath);
 		File renamedFile = new File(newFilePath);
 		Files.copy(originalFile.toPath(), renamedFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
